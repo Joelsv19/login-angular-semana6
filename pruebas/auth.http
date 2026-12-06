@@ -1,0 +1,44 @@
+@baseUrl = https://localhost:7266
+@nombreUsuario = estudiante
+
+### Obtener token antes del login
+# @name csrfLogin
+GET {{baseUrl}}/api/auth/csrf
+
+### Credenciales incorrectas: 401
+# @prompt claveIncorrecta
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrfLogin.response.body.$.token}}
+
+{
+  "nombreUsuario": "{{nombreUsuario}}",
+  "clave": "{{claveIncorrecta}}"
+}
+
+### Login correcto: 200. Define SEMANA6_CLAVE_JSON como cadena JSON en el entorno de VS Code.
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrfLogin.response.body.$.token}}
+
+{
+  "nombreUsuario": "{{nombreUsuario}}",
+  "clave": {{$processEnv SEMANA6_CLAVE_JSON}}
+}
+
+### Consultar sesión: 200
+GET {{baseUrl}}/api/auth/session
+
+### Obtener token asociado a la sesión
+# @name csrfLogout
+GET {{baseUrl}}/api/auth/csrf
+
+### Cerrar sin encabezado antifalsificación: 403
+POST {{baseUrl}}/api/auth/logout
+
+### Cerrar sesión: 200
+POST {{baseUrl}}/api/auth/logout
+X-XSRF-TOKEN: {{csrfLogout.response.body.$.token}}
+
+### Consultar después del cierre: 401
+GET {{baseUrl}}/api/auth/session

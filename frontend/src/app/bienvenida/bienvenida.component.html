@@ -1,0 +1,10 @@
+<h1>Bienvenida</h1>
+
+@if (auth.nombreParaMostrar; as nombre) {
+  <p>Hola, <strong>{{ nombre }}</strong>.</p>
+  <p>Tu sesión está activa.</p>
+  <button type="button" [disabled]="cerrando()" (click)="salir()">Cerrar sesión</button>
+}
+@if (mensaje()) {
+  <p class="error" role="alert">{{ mensaje() }}</p>
+}

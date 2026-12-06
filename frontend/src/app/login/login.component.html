@@ -1,0 +1,32 @@
+<h1>Inicio de sesión</h1>
+
+<form [formGroup]="formulario" (ngSubmit)="ingresar()">
+  <div class="campo">
+    <label for="usuario">Usuario</label>
+    <input id="usuario" type="text" formControlName="nombreUsuario" autocomplete="username" maxlength="64" required
+      [attr.aria-invalid]="formulario.controls.nombreUsuario.touched && formulario.controls.nombreUsuario.invalid"
+      aria-describedby="error-usuario">
+    <div id="error-usuario">
+      @if (formulario.controls.nombreUsuario.touched && formulario.controls.nombreUsuario.invalid) {
+        <p class="error">Ingresa tu nombre de usuario.</p>
+      }
+    </div>
+  </div>
+
+  <div class="campo">
+    <label for="clave">Contraseña</label>
+    <input id="clave" type="password" formControlName="clave" autocomplete="current-password" maxlength="128" required
+      [attr.aria-invalid]="formulario.controls.clave.touched && formulario.controls.clave.invalid"
+      aria-describedby="error-clave">
+    <div id="error-clave">
+      @if (formulario.controls.clave.touched && formulario.controls.clave.invalid) {
+        <p class="error">Ingresa tu contraseña.</p>
+      }
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="formulario.invalid || enviando()">Ingresar</button>
+  @if (mensaje() || auth.aviso()) {
+    <p class="error" role="alert">{{ mensaje() || auth.aviso() }}</p>
+  }
+</form>
